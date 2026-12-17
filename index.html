@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Study Assistant</title>
+<style>
+body{font-family:Arial,sans-serif;background:#0f172a;color:#fff;margin:0;padding:20px}
+.box{max-width:800px;margin:auto}
+h1{text-align:center;color:#38bdf8}
+p{text-align:center;color:#cbd5e1}
+textarea{width:100%;height:180px;padding:15px;border-radius:12px;border:none;font-size:16px;box-sizing:border-box}
+button{background:#0284c7;color:#fff;border:none;padding:13px 20px;margin:10px 5px 10px 0;border-radius:10px;font-size:16px;cursor:pointer}
+.card{background:#1e293b;padding:20px;border-radius:14px;margin-top:20px;line-height:1.7;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🤖 AI Study Assistant</h1>
+<p>Paste your notes and get a summary, key points, quiz and flashcards instantly.</p>
+<textarea id="notes" placeholder="Paste your study notes here..."></textarea>
+<br>
+<button onclick="summarize()">📝 Summarize</button>
+<button onclick="keyPoints()">⭐ Key Points</button>
+<button onclick="quiz()">❓ Generate Quiz</button>
+<button onclick="flashcards()">🃏 Flashcards</button>
+<div class="card" id="output">Your result will appear here...</div>
+</div>
+<script>
+function getSentences(){
+let t=document.getElementById('notes').value.trim();
+if(!t){alert('Please paste your notes first');return[]}
+return t.split(/[.!?]+/).map(s=>s.trim()).filter(s=>s.length>25);
+}
+function show(title,text){
+document.getElementById('output').innerText=title+"\n\n"+text;
+}
+function summarize(){
+let s=getSentences(); if(!s.length)return;
+show('📝 SUMMARY',s.slice(0,3).join('. ')+'.');
+}
+function keyPoints(){
+let s=getSentences(); if(!s.length)return;
+show('⭐ KEY POINTS',s.slice(0,5).map(x=>'• '+x).join('\n'));
+}
+function quiz(){
+let s=getSentences(); if(!s.length)return;
+let q=s.slice(0,5).map((x,i)=>{
+let w=x.split(' '); let a=w[Math.floor(w.length/2)];
+return (i+1)+'. Fill in the blank: '+x.replace(a,'______')+'\n   Answer: '+a;
+});
+show('❓ QUIZ',q.join('\n\n'));
+}
+function flashcards(){
+let s=getSentences(); if(!s.length)return;
+let f=s.slice(0,5).map((x,i)=>'Card '+(i+1)+'\nQ: What is the main idea of: "'+x.split(' ').slice(0,6).join(' ')+'..."?\nA: '+x);
+show('🃏 FLASHCARDS',f.join('\n\n'));
+}
+</script>
+</body>
+</html>
